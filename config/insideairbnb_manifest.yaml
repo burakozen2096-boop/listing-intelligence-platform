@@ -1,0 +1,147 @@
+# InsideAirbnb Snapshot Manifest
+# This file catalogs known InsideAirbnb snapshots for detection and ingestion.
+# 
+# Update this file manually when new snapshots become available.
+# Use `cmi ingest insideairbnb detect` to compare manifest vs loaded snapshots.
+#
+# Data source: http://insideairbnb.com/get-the-data/
+#
+# Dataset types:
+#   - listings_summary: Lightweight (~16 columns), from /visualisations/listings.csv
+#   - listings_detailed: Full details (~75 columns), from /data/listings.csv.gz
+#
+# MVP Strategy:
+#   - Primary city: Amsterdam (2 valid snapshots + 1 blocked)
+#   - Fallback city: Barcelona (3 valid snapshots for both summary and detailed)
+
+cities:
+  amsterdam:
+    country: netherlands
+    region: north-holland
+    mvp_primary: true
+    snapshots:
+      # Summary listings (visualisations)
+      - date: "2024-09-14"
+        dataset_type: listings_summary
+        url: "http://data.insideairbnb.com/the-netherlands/north-holland/amsterdam/2024-09-14/visualisations/listings.csv"
+        status: blocked  # Returns 403
+        has_fixture: true
+      - date: "2024-06-10"
+        dataset_type: listings_summary
+        url: "http://data.insideairbnb.com/the-netherlands/north-holland/amsterdam/2024-06-10/visualisations/listings.csv"
+        status: available
+      - date: "2024-03-11"
+        dataset_type: listings_summary
+        url: "http://data.insideairbnb.com/the-netherlands/north-holland/amsterdam/2024-03-11/visualisations/listings.csv"
+        status: available
+      - date: "2023-12-12"
+        dataset_type: listings_summary
+        url: "http://data.insideairbnb.com/the-netherlands/north-holland/amsterdam/2023-12-12/visualisations/listings.csv"
+        status: available
+      # Detailed listings (data)
+      - date: "2024-06-10"
+        dataset_type: listings_detailed
+        url: "http://data.insideairbnb.com/the-netherlands/north-holland/amsterdam/2024-06-10/data/listings.csv.gz"
+        status: available
+      - date: "2024-03-11"
+        dataset_type: listings_detailed
+        url: "http://data.insideairbnb.com/the-netherlands/north-holland/amsterdam/2024-03-11/data/listings.csv.gz"
+        status: available
+      - date: "2023-12-12"
+        dataset_type: listings_detailed
+        url: "http://data.insideairbnb.com/the-netherlands/north-holland/amsterdam/2023-12-12/data/listings.csv.gz"
+        status: available
+
+  barcelona:
+    country: spain
+    region: catalonia
+    mvp_fallback: true
+    snapshots:
+      # Summary listings - 3 snapshots
+      - date: "2024-09-07"
+        dataset_type: listings_summary
+        url: "http://data.insideairbnb.com/spain/catalonia/barcelona/2024-09-07/visualisations/listings.csv"
+        status: available
+      - date: "2024-06-13"
+        dataset_type: listings_summary
+        url: "http://data.insideairbnb.com/spain/catalonia/barcelona/2024-06-13/visualisations/listings.csv"
+        status: available
+      - date: "2024-03-11"
+        dataset_type: listings_summary
+        url: "http://data.insideairbnb.com/spain/catalonia/barcelona/2024-03-11/visualisations/listings.csv"
+        status: available
+      # Detailed listings - 3 snapshots
+      - date: "2024-09-07"
+        dataset_type: listings_detailed
+        url: "http://data.insideairbnb.com/spain/catalonia/barcelona/2024-09-07/data/listings.csv.gz"
+        status: available
+      - date: "2024-06-13"
+        dataset_type: listings_detailed
+        url: "http://data.insideairbnb.com/spain/catalonia/barcelona/2024-06-13/data/listings.csv.gz"
+        status: available
+      - date: "2024-03-11"
+        dataset_type: listings_detailed
+        url: "http://data.insideairbnb.com/spain/catalonia/barcelona/2024-03-11/data/listings.csv.gz"
+        status: available
+
+  london:
+    country: united-kingdom
+    region: england
+    snapshots:
+      - date: "2024-09-11"
+        dataset_type: listings_summary
+        url: "http://data.insideairbnb.com/united-kingdom/england/london/2024-09-11/visualisations/listings.csv"
+        status: available
+      - date: "2024-06-08"
+        dataset_type: listings_summary
+        url: "http://data.insideairbnb.com/united-kingdom/england/london/2024-06-08/visualisations/listings.csv"
+        status: available
+
+  paris:
+    country: france
+    region: ile-de-france
+    snapshots:
+      - date: "2024-09-06"
+        dataset_type: listings_summary
+        url: "http://data.insideairbnb.com/france/ile-de-france/paris/2024-09-06/visualisations/listings.csv"
+        status: available
+      - date: "2024-06-09"
+        dataset_type: listings_summary
+        url: "http://data.insideairbnb.com/france/ile-de-france/paris/2024-06-09/visualisations/listings.csv"
+        status: available
+
+  rome:
+    country: italy
+    region: lazio
+    snapshots:
+      - date: "2024-09-15"
+        dataset_type: listings_summary
+        url: "http://data.insideairbnb.com/italy/lazio/rome/2024-09-15/visualisations/listings.csv"
+        status: available
+      - date: "2024-06-22"
+        dataset_type: listings_summary
+        url: "http://data.insideairbnb.com/italy/lazio/rome/2024-06-22/visualisations/listings.csv"
+        status: available
+
+# Manifest metadata
+metadata:
+  version: "2.0"
+  last_updated: "2026-01-29"
+  mvp_scope:
+    primary_city: amsterdam
+    fallback_city: barcelona
+    min_snapshots: 3
+    dataset_types:
+      - listings_summary
+      - listings_detailed
+  all_cities:
+    - amsterdam
+    - barcelona
+    - london
+    - paris
+    - rome
+  dataset_types:
+    listings_summary: "~16 columns, from /visualisations/listings.csv"
+    listings_detailed: "~75 columns, from /data/listings.csv.gz"
+    calendar: "Availability calendar (future scope)"
+    reviews: "Guest reviews (future scope)"

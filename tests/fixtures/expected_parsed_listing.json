@@ -1,0 +1,19 @@
+{
+  "listing_id": "TEST-FIXTURE-001",
+  "title": "Kadıköy Moda 3+1 Satılık Daire 120m²",
+  "price": 5500000,
+  "currency": "TRY",
+  "area_m2": 120,
+  "area_net_m2": 110,
+  "room_count": 4,
+  "bathroom_count": 2,
+  "floor": 3,
+  "total_floors": 5,
+  "building_age": "5-10",
+  "heating_type": "Doğalgaz (Kombi)",
+  "district": "Kadıköy",
+  "neighborhood": "Moda",
+  "city": "İstanbul",
+  "features": ["Balkon", "Asansör", "Otopark", "Güvenlik"],
+  "property_type": "Satılık Daire"
+}

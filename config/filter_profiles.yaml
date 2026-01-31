@@ -1,0 +1,139 @@
+# Filter Profiles Configuration
+# Version: 3.0.0 (MVP - InsideAirbnb Only)
+# 
+# =============================================================================
+# MVP SCOPE (2026-01-31)
+# =============================================================================
+# The MVP uses InsideAirbnb CSV ingestion which does NOT require filter profiles.
+# InsideAirbnb data is downloaded directly from public archives.
+#
+# LEGACY: Sahibinden profiles below are ARCHIVED and NOT USED.
+# See: docs/legacy/SAHIBINDEN_ARCHIVE.md
+# =============================================================================
+#
+# InsideAirbnb MVP Configuration:
+#   - City: Amsterdam
+#   - Snapshots: 2023-12-12, 2024-03-11, 2024-06-10
+#   - Datasets: listings_summary, listings_detailed
+#
+# LEGACY Volume Tiers (Sahibinden - NOT USED):
+
+profiles:
+  demo:
+    name: demo
+    description: Synthetic demo data for testing infrastructure
+    domain: demo
+    entity_type: housing_sale
+    enabled: true
+    synthetic: true
+    live_allowed: false
+    settings:
+      event_count: 3
+
+  small:
+    name: small
+    description: Minimal dataset for regression tests (10-30 listings)
+    domain: sahibinden
+    entity_type: housing_sale
+    enabled: true
+    synthetic: false
+    live_allowed: true
+    settings:
+      max_pages: 2
+      max_listings: 30
+      request_delay_seconds: 3.0
+      request_timeout_seconds: 30
+      districts:
+        - Kadıköy
+      price_min: 1000000
+      price_max: 15000000
+      room_count_min: null
+      room_count_max: null
+
+  medium:
+    name: medium
+    description: Moderate dataset for development (100-300 listings)
+    domain: sahibinden
+    entity_type: housing_sale
+    enabled: true
+    synthetic: false
+    live_allowed: true
+    settings:
+      max_pages: 10
+      max_listings: 300
+      request_delay_seconds: 3.0
+      request_timeout_seconds: 30
+      districts:
+        - Kadıköy
+        - Beşiktaş
+        - Üsküdar
+      price_min: null
+      price_max: null
+      room_count_min: null
+      room_count_max: null
+
+  large:
+    name: large
+    description: Large dataset for analysis (500-1000 listings, opt-in)
+    domain: sahibinden
+    entity_type: housing_sale
+    enabled: true
+    synthetic: false
+    live_allowed: true
+    requires_confirmation: true
+    settings:
+      max_pages: 30
+      max_listings: 1000
+      request_delay_seconds: 5.0
+      request_timeout_seconds: 45
+      districts: null
+      price_min: null
+      price_max: null
+      room_count_min: null
+      room_count_max: null
+
+  full:
+    name: full
+    description: Full dataset - DISABLED (use large instead)
+    domain: sahibinden
+    entity_type: housing_sale
+    enabled: false
+    synthetic: false
+    live_allowed: false
+    settings:
+      max_pages: 100
+      max_listings: 5000
+      request_delay_seconds: 5.0
+      request_timeout_seconds: 60
+      districts: null
+      price_min: null
+      price_max: null
+
+# Default profile for CLI when no profile is specified
+default_profile: small
+
+# Randomization settings for experiment runs
+randomization:
+  allowed_districts:
+    - Kadıköy
+    - Beşiktaş
+    - Üsküdar
+    - Şişli
+    - Bakırköy
+    - Ataşehir
+    - Maltepe
+    - Kartal
+    - Pendik
+    - Sarıyer
+  price_buckets:
+    - [500000, 2000000]
+    - [2000000, 5000000]
+    - [5000000, 10000000]
+    - [10000000, 25000000]
+  room_count_options:
+    - [1, 2]
+    - [2, 3]
+    - [3, 4]
+    - [4, 6]
+  max_random_listings: 50
+  max_random_pages: 3

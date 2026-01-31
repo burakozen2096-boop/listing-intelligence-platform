@@ -1,0 +1,95 @@
+version: 2
+
+models:
+  - name: stg_raw_events
+    description: "Staged raw events with parsed JSONB payload fields"
+    columns:
+      - name: event_id
+        description: "Unique event identifier"
+        tests:
+          - unique
+          - not_null
+      - name: run_id
+        description: "Reference to ingestion run"
+        tests:
+          - not_null
+      - name: listing_id
+        description: "External listing ID from source"
+      - name: title
+        description: "Listing title"
+      - name: price
+        description: "Listing price (numeric)"
+      - name: currency
+        description: "Price currency (TRY, USD, EUR)"
+      - name: area_m2
+        description: "Property area in square meters"
+      - name: room_count
+        description: "Number of rooms (parsed from 3+1 format)"
+      - name: district
+        description: "District name"
+      - name: neighborhood
+        description: "Neighborhood name"
+      - name: price_per_m2
+        description: "Derived: price divided by area"
+
+  - name: stg_insideairbnb_listings_summary
+    description: "InsideAirbnb summary listings (visualisations/listings.csv) - ~16 columns"
+    columns:
+      - name: event_id
+        tests:
+          - unique
+          - not_null
+      - name: listing_id
+        tests:
+          - not_null
+      - name: city
+        tests:
+          - not_null
+      - name: snapshot_date
+        tests:
+          - not_null
+      - name: dataset_type
+        tests:
+          - accepted_values:
+              values: ['listings_summary']
+
+  - name: stg_insideairbnb_listings_detailed
+    description: "InsideAirbnb detailed listings (data/listings.csv.gz) - ~75 columns"
+    columns:
+      - name: event_id
+        tests:
+          - unique
+          - not_null
+      - name: listing_id
+        tests:
+          - not_null
+      - name: city
+        tests:
+          - not_null
+      - name: snapshot_date
+        tests:
+          - not_null
+      - name: dataset_type
+        tests:
+          - accepted_values:
+              values: ['listings_detailed']
+
+  - name: stg_ingestion_runs
+    description: "Staged ingestion runs with derived metrics"
+    columns:
+      - name: run_id
+        description: "Unique run identifier"
+        tests:
+          - unique
+          - not_null
+      - name: status
+        description: "Run status"
+        tests:
+          - accepted_values:
+              values: ['running', 'completed', 'failed']
+      - name: duration_seconds
+        description: "Run duration in seconds"
+      - name: is_successful
+        description: "Boolean flag for successful runs"
+      - name: run_date
+        description: "Truncated run date for aggregation"

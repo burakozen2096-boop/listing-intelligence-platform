@@ -1,0 +1,102 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Raw layer - append-only scraped data from ingestion pipeline"
+    database: "{{ env_var('POSTGRES_DB', 'cmi') }}"
+    schema: raw
+    
+    tables:
+      - name: ingestion_runs
+        description: "Metadata for each ingestion execution"
+        columns:
+          - name: run_id
+            description: "Unique identifier for the ingestion run (UUID)"
+            tests:
+              - unique
+              - not_null
+          - name: started_at
+            description: "Timestamp when ingestion started"
+            tests:
+              - not_null
+          - name: completed_at
+            description: "Timestamp when ingestion completed (null if running/failed)"
+          - name: status
+            description: "Run status: running, completed, failed"
+            tests:
+              - accepted_values:
+                  values: ['running', 'completed', 'failed']
+          - name: domain
+            description: "Source domain (e.g., sahibinden, demo)"
+          - name: entity_type
+            description: "Type of entity scraped (e.g., housing_sale)"
+          - name: filter_profile
+            description: "Filter profile used for this run"
+          - name: event_count
+            description: "Number of events captured in this run"
+          - name: error_message
+            description: "Error message if run failed"
+          - name: metadata
+            description: "Additional run metadata as JSONB"
+
+      - name: raw_events
+        description: "Append-only store of all scraped listing events"
+        columns:
+          - name: event_id
+            description: "Unique identifier for the event (UUID)"
+            tests:
+              - unique
+              - not_null
+          - name: run_id
+            description: "Reference to ingestion run"
+            tests:
+              - not_null
+              - relationships:
+                  to: source('raw', 'ingestion_runs')
+                  field: run_id
+          - name: fetched_at
+            description: "Timestamp when data was fetched"
+            tests:
+              - not_null
+          - name: source_url
+            description: "URL from which data was fetched"
+          - name: payload_hash
+            description: "SHA-256 hash of payload for deduplication"
+            tests:
+              - not_null
+          - name: domain
+            description: "Source domain"
+          - name: entity_type
+            description: "Type of entity"
+          - name: listing_id
+            description: "External listing ID from source"
+          - name: payload
+            description: "Full scraped data as JSONB"
+            tests:
+              - not_null
+
+      - name: source_files
+        description: "Registry of InsideAirbnb snapshot files"
+        columns:
+          - name: id
+            description: "Auto-increment primary key"
+          - name: city
+            description: "City name (e.g., amsterdam, london)"
+            tests:
+              - not_null
+          - name: dataset_type
+            description: "Dataset type: listings, calendar, reviews"
+            tests:
+              - not_null
+          - name: snapshot_date
+            description: "Snapshot date from InsideAirbnb"
+            tests:
+              - not_null
+          - name: url
+            description: "Source URL for the file"
+          - name: sha256
+            description: "File hash for integrity checking"
+          - name: status
+            description: "Status: pending, downloaded, loading, loaded, failed"
+          - name: run_id
+            description: "Reference to ingestion run when loaded"

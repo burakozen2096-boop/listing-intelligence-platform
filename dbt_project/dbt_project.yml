@@ -1,0 +1,36 @@
+name: 'cmi_analytics'
+version: '1.0.0'
+
+profile: 'cmi'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+vars:
+  # Default filter for development
+  dev_limit: 1000
+
+models:
+  cmi_analytics:
+    staging:
+      +schema: staging
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table
+    quality:
+      +schema: quality
+      +materialized: table
+    # Note: snapshots config removed - no dbt snapshots currently in use
+
+seeds:
+  cmi_analytics:
+    +schema: seeds

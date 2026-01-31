@@ -1,0 +1,13 @@
+id,name,host_id,neighbourhood,latitude,longitude,room_type,price,minimum_nights,number_of_reviews,last_review,reviews_per_month,calculated_host_listings_count,availability_365,number_of_reviews_ltm,license
+1001,"Cozy Canal View Studio",5001,"Centrum-West",52.3738,4.8910,"Entire home/apt",150,2,89,"2024-08-15",2.45,1,180,24,
+1002,"Modern Jordaan Apartment",5002,"Centrum-West",52.3755,4.8825,"Entire home/apt",175,3,156,"2024-09-01",3.12,2,220,42,
+1003,"Charming Room in De Pijp",5003,"De Pijp - Rivierenbuurt",52.3545,4.8932,"Private room",65,1,234,"2024-08-28",4.21,1,300,56,
+1004,"Luxury Penthouse Vondelpark",5004,"Oud-West",52.3590,4.8680,"Entire home/apt",350,4,67,"2024-07-20",1.85,1,90,12,
+1005,"Budget Friendly Hostel Bed",5005,"Centrum-Oost",52.3702,4.9012,"Shared room",35,1,412,"2024-09-10",6.78,5,365,89,
+1006,"Artist Loft Oostelijke Eilanden",5006,"Centrum-Oost",52.3695,4.9245,"Entire home/apt",125,2,98,"2024-08-05",2.67,1,200,28,
+1007,"Family Home Oud-Zuid",5007,"Oud-Zuid",52.3485,4.8765,"Entire home/apt",225,5,45,"2024-06-30",1.23,1,60,8,
+1008,"Houseboat Experience",5008,"Centrum-West",52.3812,4.8895,"Entire home/apt",195,3,187,"2024-09-08",3.45,1,150,45,
+1009,"Quiet Room Noord",5009,"Noord-West",52.3998,4.9125,"Private room",55,2,78,"2024-07-15",1.89,2,280,18,
+1010,"Design Studio Westerpark",5010,"Westerpark",52.3875,4.8650,"Entire home/apt",140,2,112,"2024-08-22",2.98,1,175,32,
+1011,"Cozy Attic Jordaan",5011,"Centrum-West",52.3768,4.8798,"Private room",85,1,289,"2024-09-05",4.56,1,250,67,
+1012,"Spacious Apartment Oost",5012,"Oost-Watergraafsmeer",52.3565,4.9320,"Entire home/apt",165,3,134,"2024-08-18",3.01,1,190,38,

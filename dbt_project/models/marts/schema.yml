@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: dim_listings
+    description: "Dimension table for listings with current attributes"
+    columns:
+      - name: listing_id
+        description: "Natural key - listing ID from source"
+        tests:
+          - unique
+          - not_null
+      - name: current_price
+        description: "Most recent observed price"
+      - name: district
+        description: "District location"
+      - name: first_seen_at
+        description: "When listing was first observed"
+      - name: last_seen_at
+        description: "When listing was last observed"
+      - name: total_observations
+        description: "Number of times listing has been captured"
+
+  - name: fct_listing_snapshots
+    description: "Fact table capturing listing state at each ingestion run"
+    columns:
+      - name: listing_id
+        description: "Reference to dim_listings"
+        tests:
+          - not_null
+      - name: run_id
+        description: "Reference to ingestion run"
+        tests:
+          - not_null
+      - name: snapshot_date
+        description: "Date of snapshot"
+      - name: price
+        description: "Price at time of snapshot"
+    tests:
+      - unique:
+          column_name: "listing_id || '-' || run_id"
+
+  - name: fct_daily_market_summary
+    description: "Daily aggregated market metrics by district"
+    columns:
+      - name: snapshot_date
+        description: "Date of summary"
+        tests:
+          - not_null
+      - name: district
+        description: "District name"
+      - name: listing_count
+        description: "Number of active listings"
+      - name: avg_price
+        description: "Average listing price"
+      - name: median_price
+        description: "Median listing price"
+      - name: avg_price_per_m2
+        description: "Average price per square meter"

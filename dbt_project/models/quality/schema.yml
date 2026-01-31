@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: data_quality_metrics
+    description: "Per-run data quality metrics including null rates, validity checks, and overall quality score"
+    columns:
+      - name: run_id
+        description: "Ingestion run identifier"
+        tests:
+          - unique
+          - not_null
+      - name: quality_score
+        description: "Overall quality score (0-100)"
+      - name: null_rate_price
+        description: "Rate of null prices (0-1)"
+      - name: null_rate_area
+        description: "Rate of null areas (0-1)"
+      - name: uniqueness_rate
+        description: "Rate of unique listings (1 = no duplicates)"
+
+  - name: source_reliability
+    description: "Source-level reliability metrics aggregated across runs"
+    columns:
+      - name: domain
+        description: "Source domain"
+        tests:
+          - not_null
+      - name: entity_type
+        description: "Entity type"
+        tests:
+          - not_null
+      - name: reliability_score
+        description: "Overall reliability score (0-100)"
+      - name: reliability_tier
+        description: "Reliability classification (HIGH, MEDIUM, LOW, CRITICAL)"
+        tests:
+          - accepted_values:
+              values: ['HIGH', 'MEDIUM', 'LOW', 'CRITICAL']
+      - name: days_since_last_run
+        description: "Data freshness indicator"

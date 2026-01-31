@@ -1,0 +1,146 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Translations
+*.mo
+*.pot
+
+#Memory bank
+memory_bank/
+
+# Environments
+.env
+.venv
+.venv/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Editor / local tooling
+.windsurfrules
+
+# dbt generated artifacts (do not commit)
+dbt_project/target/
+dbt_project/logs/
+dbt_project/dbt_packages/
+
+# Optional: local dbt user profiles (if it ever appears)
+.dbt/
+
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pyenv
+.python-version
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# ruff
+.ruff_cache/
+
+# =============================================================================
+# Project-specific ignores
+# =============================================================================
+
+# Data files - NEVER commit scraped data
+*.csv
+!tests/fixtures/*.csv
+!tests/fixtures/**/*.csv
+*.json
+!config/*.json
+!tests/fixtures/*.json
+!tests/fixtures/**/*.json
+*.html
+!tests/fixtures/*.html
+!tests/fixtures/**/*.html
+data/
+raw_data/
+.cache/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Secrets and credentials
+*.pem
+*.key
+secrets/
+
+#dbt user profile
+dbt_project/.user.yml
+
+
+# Reports (generated)
+reports/runs/
+
+# Session reports (AI session logs - local only)
+docs/session_reports/
+
+# Logs
+logs/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+dbt_project/.user.yml
+memory_bank/
